@@ -2,7 +2,7 @@ export interface Announcement {
   slug?: string;
   date: string;
   title: string;
-  pdf: string;
+  pdf?: string;
   /** Filenames inside `src/assets/`, resolved to bundled URLs by the content service. */
   images?: string[];
   /** Rich, trusted, author-authored HTML (no user input) rendered via v-html. */

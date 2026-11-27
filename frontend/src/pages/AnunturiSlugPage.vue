@@ -75,7 +75,7 @@ useHead(() =>
     <PageHero eyebrow="Anunț" :title="anunt.title" :subtitle="anunt.date" />
     <article class="py-16">
       <div class="mx-auto max-w-4xl px-6">
-        <div class="mb-10">
+        <div v-if="anunt.pdf" class="mb-10">
           <a
             :href="anunt.pdf"
             target="_blank"

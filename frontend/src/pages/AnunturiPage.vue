@@ -47,6 +47,7 @@ const anunturi = getAnnouncements();
 
         <div class="flex flex-wrap items-center gap-3">
           <a
+            v-if="a.pdf"
             :href="a.pdf"
             target="_blank"
             rel="noopener noreferrer"
@@ -58,7 +59,11 @@ const anunturi = getAnnouncements();
           <router-link
             v-if="a.slug"
             :to="{ name: 'anunturi-slug', params: { slug: a.slug } }"
-            class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-all hover:bg-muted"
+            :class="
+              a.pdf
+                ? 'inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-all hover:bg-muted'
+                : 'inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md'
+            "
           >
             Citește mai mult →
           </router-link>
